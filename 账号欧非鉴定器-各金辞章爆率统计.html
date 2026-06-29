@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 账号欧非鉴定器 - 各金辞章爆率统计</title>
+    <style>
+        :root {
+            --bg: #f5f0eb;
+            --card-bg: #ffffff;
+            --text: #2c2416;
+            --text-secondary: #6b5e4a;
+            --gold: #c8963e;
+            --gold-light: #e8c97a;
+            --gold-dark: #8b5e2b;
+            --border: #e0d5c5;
+            --input-bg: #faf7f2;
+            --input-border: #d4c8b0;
+            --input-focus: #c8963e;
+            --shadow: 0 2px 12px rgba(60, 40, 20, 0.07);
+            --shadow-lg: 0 8px 32px rgba(60, 40, 20, 0.10);
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --green: #2d7d46;
+            --green-light: #3ca55c;
+            --blue: #2c6f8a;
+            --orange: #c8782a;
+            --gray: #7d7d7d;
+            --radius: 14px;
+            --radius-sm: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(200, 150, 60, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 90%, rgba(200, 150, 60, 0.04) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, rgba(180, 140, 80, 0.03) 0%, transparent 70%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-top: 10px;
+            padding-bottom: 40px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 10px 0 0;
+        }
+        .header .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 4px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #3d2b0f;
+            margin: 0;
+        }
+        .header .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            letter-spacing: 0.04em;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #3d2b0f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.02em;
+        }
+        .card-title .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #4a3828;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .input-group label .rarity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .rarity-common {
+            background: #b0a090;
+        }
+        .rarity-uncommon {
+            background: #7a9eb1;
+        }
+        .rarity-rare {
+            background: #c8963e;
+        }
+        .rarity-epic {
+            background: #a855f7;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--input-border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            background: var(--input-bg);
+            color: var(--text);
+            transition: var(--transition);
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.02em;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+        .input-group input::-webkit-outer-spin-button,
+        .input-group input::-webkit-inner-spin-button {
+            opacity: 1;
+            height: 30px;
+        }
+        .input-group input:focus {
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 4px rgba(200, 150, 60, 0.1);
+            background: #fff;
+        }
+        .input-group .hint {
+            font-size: 0.75rem;
+            color: #9b8b75;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(200, 150, 60, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            box-shadow: 0 5px 18px rgba(200, 150, 60, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: #f0ebe0;
+            color: #5c4a30;
+            border: 1px solid #d9ceba;
+        }
+        .btn-secondary:hover {
+            background: #e5dccb;
+            border-color: #c4b590;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-dark);
+            border: 1.5px solid var(--gold-light);
+        }
+        .btn-outline:hover {
+            background: rgba(200, 150, 60, 0.06);
+            border-color: var(--gold);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border-radius: 15px;
+        }
+
+        .result-hidden {
+            display: none;
+        }
+        .result-visible {
+            display: block;
+        }
+
+        .score-banner {
+            text-align: center;
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .score-banner .big-emoji {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 4px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .score-banner .rating-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin: 4px 0;
+        }
+        .score-banner .score-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+        }
+        .score-banner .score-desc {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.02em;
+        }
+        .banner-ssr {
+            background: linear-gradient(135deg, #fff7e0 0%, #fde9b5 30%, #f5d78a 60%, #e8c560 100%);
+            border: 2px solid #d4a840;
+            color: #5c3800;
+        }
+        .banner-sr {
+            background: linear-gradient(135deg, #f8f4ec 0%, #f0e6d0 50%, #e8d9b8 100%);
+            border: 2px solid #c9a870;
+            color: #4a3000;
+        }
+        .banner-normal {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #ddd 100%);
+            border: 2px solid #c0c0c0;
+            color: #444;
+        }
+        .banner-bad {
+            background: linear-gradient(135deg, #f5f0ec 0%, #e8dbd0 50%, #dcc8b8 100%);
+            border: 2px solid #b8957a;
+            color: #4a3020;
+        }
+        .banner-worst {
+            background: linear-gradient(135deg, #f0e8e4 0%, #e0cec4 50%, #d0b8a8 100%);
+            border: 2px solid #9b7b65;
+            color: #3a1f10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        @media (max-width: 500px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .stat-item {
+            background: #faf8f4;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ece5d8;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+        .stat-value {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+        .stat-value.good {
+            color: var(--green);
+        }
+        .stat-value.bad {
+            color: var(--red-light);
+        }
+        .stat-value.neutral {
+            color: var(--text);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.88rem;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 8px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ece5d8;
+            letter-spacing: 0.02em;
+        }
+        .comparison-table th {
+            font-weight: 700;
+            color: #5c4a30;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #faf8f3;
+            position: sticky;
+            top: 0;
+        }
+        .comparison-table .item-name {
+            text-align: left;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .bar-cell {
+            position: relative;
+            min-width: 80px;
+            padding: 8px 6px !important;
+        }
+        .bar-bg {
+            height: 22px;
+            border-radius: 11px;
+            background: #ece5d8;
+            position: relative;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 11px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            left: 0;
+            top: 0;
+            min-width: 2px;
+        }
+        .bar-fill.user {
+            z-index: 2;
+            opacity: 0.85;
+        }
+        .bar-fill.expected-marker {
+            z-index: 3;
+            width: 3px !important;
+            border-radius: 2px;
+            background: #333 !important;
+            opacity: 0.8;
+            min-width: 3px !important;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+        }
+        .bar-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 0.75rem;
+            color: #8b7b65;
+            margin-top: 6px;
+            flex-wrap: wrap;
+            letter-spacing: 0.02em;
+        }
+        .bar-legend span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .bar-legend .swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .info-note {
+            font-size: 0.78rem;
+            color: #9b8b75;
+            margin-top: 8px;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+        .info-note.warning {
+            color: #c8782a;
+            font-weight: 500;
+        }
+
+        .z-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin-top: 4px;
+        }
+        .z-table th,
+        .z-table td {
+            padding: 7px 8px;
+            text-align: center;
+            border-bottom: 1px solid #ece5d8;
+            letter-spacing: 0.02em;
+        }
+        .z-table th {
+            font-weight: 700;
+            color: #5c4a30;
+            font-size: 0.73rem;
+            letter-spacing: 0.04em;
+            background: #faf8f3;
+        }
+        .z-table .z-good {
+            color: var(--green);
+            font-weight: 700;
+        }
+        .z-table .z-bad {
+            color: var(--red-light);
+            font-weight: 700;
+        }
+        .z-table .z-neutral {
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 16px 14px;
+            }
+            .input-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .header .icon {
+                font-size: 36px;
+            }
+            .score-banner .big-emoji {
+                font-size: 40px;
+            }
+            .score-banner .rating-text {
+                font-size: 1.2rem;
+            }
+            .score-banner .score-value {
+                font-size: 1.6rem;
+            }
+            .comparison-table th,
+            .comparison-table td {
+                padding: 5px 4px;
+                font-size: 0.75rem;
+            }
+            .bar-cell {
+                min-width: 50px;
+            }
+            .bar-bg {
+                height: 16px;
+                border-radius: 8px;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="icon">🎰</span>
+            <h1>账号欧非鉴定器</h1>
+            <p class="subtitle">基于 48 位玩家 · 6942 件物品统计数据</p>
+        </div>
+
+        <div class="card" id="inputCard">
+            <div class="card-title">
+                <span class="dot"></span> 请输入你的6种物品数量
+            </div>
+            <div class="input-grid" id="inputGrid"></div>
+            <div class="btn-row" style="margin-top:16px;">
+                <button class="btn btn-primary" onclick="calculate()" id="btnCalc">🔍 鉴定欧非</button>
+                <button class="btn btn-secondary" onclick="resetAll()">🔄 清空重置</button>
+                <button class="btn btn-outline btn-sm" onclick="loadPreset('average')">📊 平均玩家</button>
+                <button class="btn btn-outline btn-sm" onclick="loadPreset('lucky')">🍀 欧皇示例</button>
+                <button class="btn btn-outline btn-sm" onclick="loadPreset('unlucky')">🌚 非酋示例</button>
+            </div>
+        </div>
+
+        <div class="card result-hidden" id="resultCard">
+            <div class="card-title">
+                <span class="dot"></span> 鉴定结果
+            </div>
+            <div class="score-banner" id="scoreBanner">
+                <span class="big-emoji" id="resultEmoji">🤔</span>
+                <div class="rating-text" id="resultRating">--</div>
+                <div class="score-value" id="resultScore">--</div>
+                <div class="score-desc" id="resultDesc">--</div>
+            </div>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="info-note" id="sampleNote"></div>
+        </div>
+
+        <div class="card result-hidden" id="detailCard">
+            <div class="card-title">
+                <span class="dot"></span> 详细对比分析
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="comparison-table" id="comparisonTable">
+                    <thead>
+                        <tr>
+                            <th>物品</th>
+                            <th>你的数量</th>
+                            <th>期望数量</th>
+                            <th>你的比例</th>
+                            <th>期望比例</th>
+                            <th>对比</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonBody"></tbody>
+                </table>
+            </div>
+            <div class="bar-legend">
+                <span><span class="swatch" style="background:#c8963e;"></span> 你的实际比例</span>
+                <span><span class="swatch" style="background:#333;width:3px;height:14px;border-radius:2px;"></span> 总体期望比例</span>
+                <span style="color:#2d7d46;">↑ 高于期望(稀有品=好)</span>
+                <span style="color:#c0392b;">↓ 低于期望(常见品=好)</span>
+            </div>
+        </div>
+
+        <div class="card result-hidden" id="zscoreCard">
+            <div class="card-title">
+                <span class="dot"></span> Z‑Score 分析（基于总体爆率 & 48玩家分布）
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="z-table" id="zTable">
+                    <thead>
+                        <tr>
+                            <th>物品</th>
+                            <th>总体期望</th>
+                            <th>玩家标准差</th>
+                            <th>你的比例</th>
+                            <th>Z‑Score</th>
+                            <th>权重</th>
+                            <th>贡献分</th>
+                        </tr>
+                    </thead>
+                    <tbody id="zBody"></tbody>
+                </table>
+            </div>
+            <div class="info-note" style="margin-top:10px;">
+                💡 Z‑Score = (你的比例 - 总体期望) / 玩家标准差。稀有品正Z加分，常见品正Z减分。总分已加偏移（+2.0），可自行修改。
+            </div>
+        </div>
+
+        <div style="text-align:center;color:#b0a590;font-size:0.75rem;letter-spacing:0.03em;padding:8px;">
+            数据来源：各金辞章爆率统计 · 48位玩家 · 6942件物品 · 纯前端计算，数据不上传
+        </div>
+    </div>
+
+    <script>
+        // ==================== 可调节参数 ====================
+        const EU_BIAS = 1.0; // 欧气偏移量，数值越大整体越“欧”
+
+        // ==================== 核心数据 ====================
+        const items = [{
+            id: 'candlestick',
+            name: '烛台',
+            icon: '🕯️',
+            rarity: 'common',
+            rarityLabel: '常见',
+            overallProb: 0.40607893978680498,   // 总体爆率（用作期望基准）
+            meanProb: 0.39203999823601471,     // 原始人均均值（保留但不用于Z）
+            sdProb: 0.08880296718769851,       // 玩家间比例标准差
+            meanCount: 58.72916666666666,
+            medianCount: 58,
+            weight: -1.5,
+            colorBar: '#c8963e'
+        }, {
+            id: 'statue',
+            name: '雕像',
+            icon: '🗿',
+            rarity: 'uncommon',
+            rarityLabel: '较常见',
+            overallProb: 0.24430999711898591,
+            meanProb: 0.2277154251003185,
+            sdProb: 0.07524819135094071,
+            meanCount: 35.33333333333334,
+            medianCount: 33,
+            weight: -0.5,
+            colorBar: '#a08060'
+        }, {
+            id: 'page',
+            name: '残页',
+            icon: '📜',
+            rarity: 'rare',
+            rarityLabel: '较稀有',
+            overallProb: 0.1071737251512532,
+            meanProb: 0.110349781181205,
+            sdProb: 0.03852794266772566,
+            meanCount: 15.5,
+            medianCount: 15,
+            weight: +1.0,
+            colorBar: '#5b8c9e'
+        }, {
+            id: 'coral',
+            name: '珊瑚',
+            icon: '🪸',
+            rarity: 'rare',
+            rarityLabel: '较稀有',
+            overallProb: 0.10947853644482861,
+            meanProb: 0.1274291674418096,
+            sdProb: 0.05808631988822027,
+            meanCount: 15.83333333333333,
+            medianCount: 15,
+            weight: +1.5,
+            colorBar: '#d4796b'
+        }, {
+            id: 'cup',
+            name: '金杯',
+            icon: '🏆',
+            rarity: 'rare',
+            rarityLabel: '较稀有',
+            overallProb: 0.1090463843272832,
+            meanProb: 0.10598042231113509,
+            sdProb: 0.04496829602069231,
+            meanCount: 15.77083333333333,
+            medianCount: 13.5,
+            weight: +1.5,
+            colorBar: '#d4a840'
+        }, {
+            id: 'necklace',
+            name: '项链',
+            icon: '💎',
+            rarity: 'epic',
+            rarityLabel: '极稀有',
+            overallProb: 0.02391241717084414,
+            meanProb: 0.0364852057295172,
+            sdProb: 0.09359022834386693,
+            meanCount: 3.458333333333333,
+            medianCount: 3,
+            weight: +4.0,
+            colorBar: '#9b59b6'
+        }];
+
+        // ==================== DOM 元素 ====================
+        const inputGrid = document.getElementById('inputGrid');
+        const resultCard = document.getElementById('resultCard');
+        const detailCard = document.getElementById('detailCard');
+        const zscoreCard = document.getElementById('zscoreCard');
+        const scoreBanner = document.getElementById('scoreBanner');
+        const resultEmoji = document.getElementById('resultEmoji');
+        const resultRating = document.getElementById('resultRating');
+        const resultScore = document.getElementById('resultScore');
+        const resultDesc = document.getElementById('resultDesc');
+        const statsGrid = document.getElementById('statsGrid');
+        const sampleNote = document.getElementById('sampleNote');
+        const comparisonBody = document.getElementById('comparisonBody');
+        const zBody = document.getElementById('zBody');
+        const btnCalc = document.getElementById('btnCalc');
+
+        // ==================== 初始化输入框 ====================
+        function buildInputs() {
+            inputGrid.innerHTML = '';
+            items.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'input-group';
+                const rarityClass =
+                    item.rarity === 'common' ? 'rarity-common' :
+                    item.rarity === 'uncommon' ? 'rarity-uncommon' :
+                    item.rarity === 'rare' ? 'rarity-rare' : 'rarity-epic';
+                div.innerHTML = `
+                    <label>
+                        <span class="rarity-dot ${rarityClass}"></span>
+                        ${item.icon} ${item.name}
+                        <span style="font-weight:400;font-size:0.7rem;color:#9b8b75;margin-left:2px;">(${item.rarityLabel})</span>
+                    </label>
+                    <input type="number" id="input_${item.id}" min="0" step="1" value="" placeholder="0"
+                        oninput="onInputChange()" onkeydown="if(event.key==='Enter')calculate()">
+                    <span class="hint">期望占比 ${(item.overallProb*100).toFixed(1)}%</span>
+                `;
+                inputGrid.appendChild(div);
+            });
+        }
+
+        function getInputValues() {
+            const values = [];
+            let allEmpty = true;
+            items.forEach(item => {
+                const el = document.getElementById('input_' + item.id);
+                let val = 0;
+                if (el && el.value !== '' && el.value !== null) {
+                    const parsed = parseInt(el.value, 10);
+                    if (!isNaN(parsed) && parsed >= 0) {
+                        val = parsed;
+                        allEmpty = false;
+                    }
+                }
+                values.push(val);
+            });
+            return { values, allEmpty };
+        }
+
+        function onInputChange() {}
+
+        // ==================== 预设数据 ====================
+        function loadPreset(type) {
+            const presets = {
+                average: [59, 35, 15, 16, 16, 3],
+                lucky: [45, 28, 18, 20, 22, 10],
+                unlucky: [80, 45, 10, 10, 8, 0],
+            };
+            const data = presets[type] || presets['average'];
+            items.forEach((item, i) => {
+                const el = document.getElementById('input_' + item.id);
+                if (el) el.value = data[i];
+            });
+            calculate();
+            setTimeout(() => {
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+        }
+
+        function resetAll() {
+            items.forEach(item => {
+                const el = document.getElementById('input_' + item.id);
+                if (el) el.value = '';
+            });
+            hideResults();
+            inputGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideResults() {
+            resultCard.classList.add('result-hidden');
+            resultCard.classList.remove('result-visible');
+            detailCard.classList.add('result-hidden');
+            detailCard.classList.remove('result-visible');
+            zscoreCard.classList.add('result-hidden');
+            zscoreCard.classList.remove('result-visible');
+        }
+
+        function showResults() {
+            resultCard.classList.remove('result-hidden');
+            resultCard.classList.add('result-visible');
+            detailCard.classList.remove('result-hidden');
+            detailCard.classList.add('result-visible');
+            zscoreCard.classList.remove('result-hidden');
+            zscoreCard.classList.add('result-visible');
+        }
+
+        // ==================== 核心计算（已优化） ====================
+        function calculate() {
+            const { values, allEmpty } = getInputValues();
+            const total = values.reduce((a, b) => a + b, 0);
+
+            if (allEmpty || total === 0) {
+                hideResults();
+                btnCalc.style.animation = 'none';
+                btnCalc.offsetHeight;
+                btnCalc.style.animation = 'shake 0.5s ease';
+                setTimeout(() => { btnCalc.style.animation = ''; }, 600);
+                return;
+            }
+
+            const proportions = values.map(v => total > 0 ? v / total : 0);
+
+            // ★ 关键修改：Z‑Score 改用总体爆率作为期望基准
+            const zScores = items.map((item, i) => {
+                if (item.sdProb > 1e-9) {
+                    return (proportions[i] - item.overallProb) / item.sdProb;
+                }
+                return 0;
+            });
+
+            // 计算原始总分
+            let rawScore = 0;
+            const contributions = items.map((item, i) => {
+                const contrib = zScores[i] * item.weight;
+                rawScore += contrib;
+                return contrib;
+            });
+
+            // ★ 增加一个可调节的偏移量，让整体分数更“欧”
+            const totalScore = rawScore + EU_BIAS;
+
+            // 评级（阈值保持不变，但因为分数整体上移，更易获得高评级）
+            let rating, emoji, desc, bannerClass;
+            if (totalScore >= 7) {
+                rating = '👑 欧皇降临';
+                emoji = '👑';
+                desc = '天选之人！你的账号散发着传说级的金色光芒，项链多到令人嫉妒！';
+                bannerClass = 'banner-ssr';
+            } else if (totalScore >= 3.5) {
+                rating = '✨ 相当欧';
+                emoji = '✨';
+                desc = '运气相当不错，稀有物品出得比常人多了不少，继续保持！';
+                bannerClass = 'banner-sr';
+            } else if (totalScore >= 1.0) {
+                rating = '🍀 略微偏欧';
+                emoji = '🍀';
+                desc = '比平均水平好一些，偶尔能出惊喜，欧气正在积累中~';
+                bannerClass = 'banner-sr';
+            } else if (totalScore >= -1.0) {
+                rating = '😐 中规中矩';
+                emoji = '😐';
+                desc = '不好不坏，和大多数玩家差不多，属于正常运气范围。';
+                bannerClass = 'banner-normal';
+            } else if (totalScore >= -3.5) {
+                rating = '😰 略微偏非';
+                emoji = '😰';
+                desc = '稍微有点黑，常见物品偏多，不过坚持就是胜利！';
+                bannerClass = 'banner-bad';
+            } else if (totalScore >= -7) {
+                rating = '😭 相当非';
+                emoji = '😭';
+                desc = '运气不太好，稀有物品总是不来，建议多攒攒再开。';
+                bannerClass = 'banner-worst';
+            } else {
+                rating = '💀 非酋认证';
+                emoji = '💀';
+                desc = '非酋本酋！烛台堆积如山，项链不见踪影，建议转发锦鲤。';
+                bannerClass = 'banner-worst';
+            }
+
+            // 更新界面
+            resultEmoji.textContent = emoji;
+            resultRating.textContent = rating;
+            resultScore.textContent = '欧气值: ' + totalScore.toFixed(2);
+            resultDesc.textContent = desc;
+            scoreBanner.className = 'score-banner ' + bannerClass;
+
+            const necklaceCount = values[5];
+            const candlestickCount = values[0];
+            const necklaceExpected = total * items[5].overallProb;
+            const candlestickExpected = total * items[0].overallProb;
+            const necklaceDiff = necklaceCount - necklaceExpected;
+            const candlestickDiff = candlestickCount - candlestickExpected;
+
+            statsGrid.innerHTML = `
+                <div class="stat-item">
+                    <span class="stat-label">📦 总物品数</span>
+                    <span class="stat-value neutral">${total} 件</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">💎 项链数量</span>
+                    <span class="stat-value ${necklaceCount > necklaceExpected ? 'good' : necklaceCount < necklaceExpected ? 'bad' : 'neutral'}">
+                        ${necklaceCount} 个 ${necklaceDiff >= 0 ? '(+' + necklaceDiff.toFixed(1) + ')' : '(' + necklaceDiff.toFixed(1) + ')'}
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🕯️ 烛台数量</span>
+                    <span class="stat-value ${candlestickCount < candlestickExpected ? 'good' : candlestickCount > candlestickExpected ? 'bad' : 'neutral'}">
+                        ${candlestickCount} 个 ${candlestickDiff <= 0 ? '(' + candlestickDiff.toFixed(1) + ')' : '(+' + candlestickDiff.toFixed(1) + ')'}
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📊 参考样本</span>
+                    <span class="stat-value neutral">48人·6942件</span>
+                </div>
+            `;
+
+            if (total < 30) {
+                sampleNote.textContent = '⚠️ 你的总物品数较少（<30），统计波动较大，鉴定结果仅供参考。';
+                sampleNote.className = 'info-note warning';
+            } else if (total < 60) {
+                sampleNote.textContent = '📝 你的总物品数偏少（<60），结果有一定参考价值但可能不够稳定。';
+                sampleNote.className = 'info-note';
+            } else if (total > 400) {
+                sampleNote.textContent = '📊 你的总物品数较大（>400），比例趋于稳定，鉴定结果较为可靠。';
+                sampleNote.className = 'info-note';
+            } else {
+                sampleNote.textContent = '✅ 样本量适中，鉴定结果具有较好的参考价值。';
+                sampleNote.className = 'info-note';
+            }
+
+            comparisonBody.innerHTML = '';
+            items.forEach((item, i) => {
+                const expectedCount = total * item.overallProb;
+                const diff = values[i] - expectedCount;
+                const userProp = proportions[i];
+                const expProp = item.overallProb;
+                const isGood = item.weight > 0 ? (diff >= 0) : (diff <= 0);
+                const diffClass = Math.abs(diff) < 0.01 * total ? 'neutral' : (isGood ? 'good' : 'bad');
+                const diffSign = diff >= 0 ? '+' : '';
+                const maxBarWidth = Math.max(userProp, expProp, 0.45);
+                const userBarWidth = maxBarWidth > 0 ? (userProp / maxBarWidth) * 100 : 0;
+                const expMarkerPos = maxBarWidth > 0 ? (expProp / maxBarWidth) * 100 : 0;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="item-name">${item.icon} ${item.name}</td>
+                    <td><strong>${values[i]}</strong></td>
+                    <td>${expectedCount.toFixed(1)}</td>
+                    <td>${(userProp*100).toFixed(1)}%</td>
+                    <td>${(expProp*100).toFixed(1)}%</td>
+                    <td class="bar-cell">
+                        <div class="bar-bg">
+                            <div class="bar-fill user" style="width:${userBarWidth}%;background:${item.colorBar};"></div>
+                            <div class="bar-fill expected-marker" style="left:${expMarkerPos}%;"></div>
+                        </div>
+                        <span style="font-size:0.7rem;color:${isGood ? 'var(--green)' : 'var(--red-light)'};">
+                            ${diffSign}${diff.toFixed(1)} ${isGood ? '👍' : '👎'}
+                        </span>
+                    </td>
+                `;
+                comparisonBody.appendChild(tr);
+            });
+
+            zBody.innerHTML = '';
+            items.forEach((item, i) => {
+                const z = zScores[i];
+                const contrib = contributions[i];
+                let zClass = 'z-neutral';
+                if (item.weight > 0 && z > 0.5) zClass = 'z-good';
+                if (item.weight > 0 && z < -0.5) zClass = 'z-bad';
+                if (item.weight < 0 && z > 0.5) zClass = 'z-bad';
+                if (item.weight < 0 && z < -0.5) zClass = 'z-good';
+                const contribSign = contrib >= 0 ? '+' : '';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align:left;font-weight:600;">${item.icon} ${item.name}</td>
+                    <td>${(item.overallProb*100).toFixed(1)}%</td>
+                    <td>${(item.sdProb*100).toFixed(1)}%</td>
+                    <td><strong>${(proportions[i]*100).toFixed(1)}%</strong></td>
+                    <td class="${zClass}">${z.toFixed(2)}</td>
+                    <td>${item.weight > 0 ? '+' : ''}${item.weight.toFixed(1)}</td>
+                    <td style="font-weight:700;color:${contrib>=0?'var(--green)':'var(--red-light)'};">${contribSign}${contrib.toFixed(2)}</td>
+                `;
+                zBody.appendChild(tr);
+            });
+
+            showResults();
+            setTimeout(() => {
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName === 'INPUT') {
+                e.preventDefault();
+                calculate();
+            }
+        });
+
+        const shakeKeyframes = `
+            @keyframes shake {
+                0%,100% { transform: translateX(0); }
+                20% { transform: translateX(-6px); }
+                40% { transform: translateX(6px); }
+                60% { transform: translateX(-4px); }
+                80% { transform: translateX(4px); }
+            }
+        `;
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = shakeKeyframes;
+        document.head.appendChild(styleSheet);
+
+        buildInputs();
+        hideResults();
+        console.log('🎰 账号欧非鉴定器 V2 已启动');
+    </script>
+</body>
+</html>
